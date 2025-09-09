@@ -1,15 +1,18 @@
-import React, { useState } from 'react'; // Import useState
-import { Search, Bell, User, ChevronsLeft } from 'lucide-react';
+import React, { useState } from 'react';
+import { Search, Bell, User, ChevronsLeft, Moon, Sun } from 'lucide-react';
 import { useTheme } from '../lib/theme-provider';
-import NotificationCenter from './NotificationCenter'; // Import NotificationCenter
+import NotificationCenter from './NotificationCenter';
+import { Button } from "@/components/ui/button"
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
 
 const Header: React.FC = () => {
-  const { theme, setTheme } = useTheme();
-  const [showNotifications, setShowNotifications] = useState(false); // New state for notifications
-
-  const toggleTheme = () => {
-    setTheme(theme === 'dark' ? 'light' : 'dark');
-  };
+  const { setTheme } = useTheme();
+  const [showNotifications, setShowNotifications] = useState(false);
 
   return (
     <div className="sticky top-0 z-40 flex h-16 shrink-0 items-center gap-x-4 border-b border-border bg-background px-4 shadow-sm sm:gap-x-6 sm:px-6 lg:px-8">
@@ -35,21 +38,33 @@ const Header: React.FC = () => {
           />
         </form>
         <div className="flex items-center gap-x-4 lg:gap-x-6">
-          {/* Theme Toggle Button */}
-          <button
-            type="button"
-            onClick={toggleTheme}
-            className="-m-2.5 p-2.5 text-muted-foreground hover:text-foreground"
-          >
-            {theme === 'dark' ? 'Light Mode' : 'Dark Mode'}
-          </button>
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button variant="ghost" size="icon">
+                <Sun className="h-[1.2rem] w-[1.2rem] rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
+                <Moon className="absolute h-[1.2rem] w-[1.2rem] rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
+                <span className="sr-only">Toggle theme</span>
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end">
+              <DropdownMenuItem onClick={() => setTheme("light")}>
+                Light
+              </DropdownMenuItem>
+              <DropdownMenuItem onClick={() => setTheme("dark")}>
+                Dark
+              </DropdownMenuItem>
+              <DropdownMenuItem onClick={() => setTheme("system")}>
+                System
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
 
           {/* Notification Bell and Dropdown */}
           <div className="relative">
             <button
               type="button"
               className="-m-2.5 p-2.5 text-muted-foreground hover:text-foreground"
-              onClick={() => setShowNotifications(!showNotifications)} // Toggle notifications
+              onClick={() => setShowNotifications(!showNotifications)}
             >
               <span className="sr-only">View notifications</span>
               <Bell className="h-6 w-6" aria-hidden="true" />
